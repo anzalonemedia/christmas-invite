@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#27180d">
+<title>Directions to Christmas at Celebration</title>
+<!-- Opened from the text invite: directions.html?campus=georgetown
+     Shows the campus address with buttons for Apple Maps, Google Maps and Waze. -->
+<style>
+  /* Gelica and Circular come from the site. Load them here the same way the rest of the site does. */
+  body {
+    margin: 0; background: #27180d; color: #f8efdc;
+    font: 17px/1.5 "Circular", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: 48px 16px; }
+  h1 { font: 34px/1.1 "Gelica", Georgia, serif; color: #fae8a4; margin: 0 0 10px; }
+  p { margin: 0 0 28px; color: #c9b48f; }
+  a.btn {
+    display: flex; align-items: center; justify-content: center; min-height: 58px; margin-bottom: 10px;
+    border-radius: 12px; background: #5a310f; color: #fae8a4; font-size: 18px; text-decoration: none;
+  }
+  a.btn:first-of-type { background: #fae8a4; color: #24160f; }
+  a.more { color: #c9b48f; text-underline-offset: 3px; display: inline-block; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main id="page"></main>
+
+<script src="settings.js"></script>
+<script>
+  const S = window.CHRISTMAS_INVITE;
+  const id = new URLSearchParams(location.search).get('campus');
+  const campus = S.campuses.find((c) => c.id === id);
+  const page = document.getElementById('page');
+
+  if (!campus) {
+    location.replace(S.christmasUrl);
+  } else {
+    const to = encodeURIComponent(campus.address);
+    let maps = [
+      ['Apple Maps', 'https://maps.apple.com/?daddr=' + to],
+      ['Google Maps', 'https://www.google.com/maps/dir/?api=1&destination=' + to],
+      ['Waze', 'https://waze.com/ul?q=' + to + '&navigate=yes']
+    ];
+    // Put the phone's own maps app first
+    if (!/iPhone|iPad|Macintosh/.test(navigator.userAgent)) maps = [maps[1], maps[0], maps[2]];
+
+    page.innerHTML =
+      '<h1>Celebration ' + campus.name + '</h1>' +
+      '<p>' + campus.address + '</p>' +
+      maps.map((m) => '<a class="btn" href="' + m[1] + '">' + m[0] + '</a>').join('') +
+      '<a class="more" href="' + S.christmasUrl + '">Christmas service times</a>';
+  }
+</script>
+</body>
+</html>
