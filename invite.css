@@ -45,7 +45,7 @@
 }
 .ci-times .ci-choice { text-align: center; font-size: 18px; }
 .ci-choice:active { transform: scale(0.98); }
-.ci-choice[aria-pressed="true"] { background: var(--ci-gold); color: var(--ci-dark-text); }
+#christmas-invite .ci-choice[aria-pressed="true"] { background: var(--ci-gold); color: var(--ci-dark-text); }
 .ci-day { font-size: 15px; color: var(--ci-soft); margin: 14px 0 8px; }
 .ci-day:first-child { margin-top: 0; }
 
@@ -65,6 +65,10 @@
   transition: transform 120ms ease, opacity 160ms ease;
 }
 .ci-btn, .ci-btn:visited, #christmas-invite .ci-btn { color: var(--ci-dark-text); }
+#christmas-invite .ci-btn,
+#christmas-invite .ci-btn:hover,
+#christmas-invite .ci-btn:focus,
+#christmas-invite .ci-btn:visited { text-decoration: none; }
 .ci-btn.ci-alt, #christmas-invite .ci-btn.ci-alt { background: var(--ci-brown); color: var(--ci-gold); }
 .ci-btn:active { transform: scale(0.98); }
 .ci-btn[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
